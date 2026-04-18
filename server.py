@@ -49,12 +49,13 @@ def step_1_tokenizer(text: str) -> Dict[str, Any]:
     input_ids = inputs["input_ids"].to(model.device)
     attention_mask = inputs["attention_mask"].to(model.device)
     
-    tokens = tokenizer.convert_ids_to_tokens(input_ids[0])
+    token_ids_list = input_ids[0].tolist()
+    tokens = [tokenizer.decode([tid]) for tid in token_ids_list]
     
     return {
         "input_ids": input_ids,
         "attention_mask": attention_mask,
-        "token_ids": input_ids[0].tolist(),
+        "token_ids": token_ids_list,
         "tokens": tokens
     }
 
