@@ -47,9 +47,13 @@ def format_response(response: Dict[str, Any]) -> str:
     output.append("")
     
     output.append("【环节1: Tokenizer输出】")
-    output.append(f"  Token IDs: {response['token_ids']}")
-    output.append(f"  Tokens: {response['tokens']}")
     output.append(f"  Token数量: {len(response['token_ids'])}")
+    output.append("  " + "-" * 70)
+    output.append(f"  {'索引':<6} {'Token ID':<10} {'Token':<15}")
+    output.append("  " + "-" * 70)
+    for idx, (token_id, token) in enumerate(zip(response['token_ids'], response['tokens'])):
+        token_repr = repr(token)
+        output.append(f"  {idx:<6} {token_id:<10} {token_repr:<15}")
     output.append("")
     
     output.append("【环节3: Logits形状】")
